@@ -111,23 +111,32 @@ a {
    ========================================= */
 .hero {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 6rem 1.25rem 3rem;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .hero-media {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
+  overflow: hidden;
 }
 
 .hero-media img {
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center 20%;
   filter: contrast(1.08) brightness(0.95);
@@ -135,7 +144,13 @@ a {
 
 .hero-gradient {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   background: linear-gradient(
     to top,
     #080808 8%,
@@ -154,7 +169,7 @@ a {
 
 .hero-title-0 {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 4rem;
+  font-size: clamp(2.5rem, 10vw, 4rem);
   margin-left: 0.6rem;
   font-weight: 600;
   line-height: 0.92;
@@ -667,51 +682,6 @@ a {
   display: none;
 }
 
-@media (min-width: 768px) {
-  .ig-carousel-track {
-    gap: 2rem;
-    padding: 1rem calc(50% - 210px);
-  }
-
-  .ig-post-card {
-    flex: 0 0 420px;
-  }
-
-  .carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1px solid #383838;
-    background-color: #1f1f1f;
-    color: #ffffff;
-    font-size: 1.75rem;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: all 0.2s ease;
-  }
-
-  .carousel-arrow:hover {
-    background-color: #fc8019;
-    border-color: #fc8019;
-    color: #121212;
-  }
-
-  .arrow-left {
-    left: clamp(1rem, 4vw, 3.5rem);
-  }
-
-  .arrow-right {
-    right: clamp(1rem, 4vw, 3.5rem);
-  }
-}
-
 /* =========================================
    FOOTER & CONTACT
    ========================================= */
@@ -848,9 +818,69 @@ a {
 }
 
 /* =========================================
-   TABLET & LAPTOP BREAKPOINTS (MIN-WIDTH)
+   TABLET & IPAD BREAKPOINTS (768px–1023px)
    ========================================= */
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navbar {
+    padding: 1.15rem 1.75rem;
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .container {
+    padding: 0 1.75rem;
+  }
+
+  .hero {
+    padding: 7rem 1.75rem 3.75rem;
+  }
+
+  .hero-media img {
+    object-position: center 18%;
+  }
+
+  .section {
+    padding: 5.5rem 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .now-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .chess-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .contact-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .visit-badge {
+    bottom: 1.25rem;
+    right: 1.5rem;
+  }
+}
+
+/* =========================================
+   LAPTOP & LARGE SCREEN BREAKPOINTS (1024px+)
+   ========================================= */
+@media (min-width: 1024px) {
   .navbar {
     padding: 1.25rem 2.5rem;
   }
@@ -890,6 +920,49 @@ a {
     grid-template-columns: 1.35fr 0.65fr;
     align-items: start;
     gap: 2rem;
+  }
+
+  .ig-carousel-track {
+    gap: 2rem;
+    padding: 1rem calc(50% - 210px);
+  }
+
+  .ig-post-card {
+    flex: 0 0 420px;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #383838;
+    background-color: #1f1f1f;
+    color: #ffffff;
+    font-size: 1.75rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+  }
+
+  .carousel-arrow:hover {
+    background-color: #fc8019;
+    border-color: #fc8019;
+    color: #121212;
+  }
+
+  .arrow-left {
+    left: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .arrow-right {
+    right: clamp(1rem, 4vw, 3.5rem);
   }
 
   .contact-actions {
